@@ -13,19 +13,13 @@
   - If no API key is provided, agents fall back to deterministic mock responses for reliable testing.
 - **Swagger UI**: Full OpenAPI documentation available at `/apidocs`.
 
-## Key Improvements
-
-- **PostgreSQL migration** – `docker-compose.yml` now spins up a PostgreSQL container and the app reads `DATABASE_URL`.
-- **Environment‑driven model selection** – no hard‑coded model names; set them in `.env`.
-- **Prompt engineering** – refined prompts to reduce redundancy and enforce strict JSON schemas.
-- **Docker‑ready** – `docker compose up --build` builds and runs the API and DB in one command.
 
 ## Setup Instructions
 
 ### 1️⃣ Clone & Install
 ```bash
 git clone <repo‑url>
-cd ai_visibility_api
+cd AI-Visibility-Search-Intelligence
 ```
 
 ### 2️⃣ Environment Variables
@@ -115,5 +109,5 @@ This will automatically expose the API on `http://localhost:5000`.
 
 ## Tradeoffs
 
-- **Mocked Search APIs**: I did not implement direct third-party data calls (DataForSEO, Ahrefs) because I lack a subscription, so random realistic values are generated for volume and difficulty.
+- **Mocked SEO data**: Direct third‑party APIs (e.g., DataForSEO, Ahrefs) are not integrated. The system currently generates realistic mock values for search volume and difficulty, which can be replaced with real API calls when credentials are available.
 - **Synchronous Execution**: The pipeline runs synchronously. For production, I would use Celery to offload this process to a background worker to avoid HTTP timeout errors.
